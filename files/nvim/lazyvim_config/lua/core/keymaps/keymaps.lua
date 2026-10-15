@@ -26,6 +26,16 @@ function M.config_keymaps()
     },
     notify = false,
   }):map("<leader>mv")
+
+  Snacks.toggle({
+    name = "system clipboard",
+    get = function() return vim.tbl_contains(vim.opt.clipboard:get(), "unnamedplus") end,
+    set = function(state) vim.opt.clipboard = state and "unnamedplus" or "" end,
+    wk_desc = {
+      enabled = "Disable ",
+      disabled = "Enable ",
+    },
+  }):map("<leader>uC")
 end
 
 return M
