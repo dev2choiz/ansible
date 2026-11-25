@@ -1,14 +1,9 @@
--- Disable multicursor plugins
-if true then
-  return {}
-end
-
 local state = require("core.multicursor.state")
 
 local multicursor = {
   {
     "jake-stewart/multicursor.nvim",
-    branch = "1.0",
+    branch = "native",
     config = function()
       local mc = require("multicursor-nvim")
       mc.setup()
