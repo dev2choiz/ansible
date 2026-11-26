@@ -95,5 +95,13 @@ return {
       mode = { "n" },
       desc = "Clear multicursors",
     },
+    {
+      "<leader>mv",
+      function()
+        local next_plugin = require("core.multicursor.state").toggle_plugin()
+        vim.notify("Multicursor: " .. next_plugin)
+      end,
+      desc = "Toggle Multicursor (" .. require("core.multicursor.state").get_plugin() .. ")",
+    },
   },
 }

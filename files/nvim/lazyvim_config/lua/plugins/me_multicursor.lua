@@ -3,6 +3,7 @@ local state = require("core.multicursor.state")
 local multicursor = {
   {
     "jake-stewart/multicursor.nvim",
+    -- branch = "1.0",
     branch = "native",
     config = function()
       local mc = require("multicursor-nvim")
@@ -124,6 +125,8 @@ local visual_multi = {
 
 if state.is_vim_visual_multi() then
   return { visual_multi }
-else
+elseif state.is_multicursors_nvim() then
   return { multicursor }
+else
+  return {}
 end
