@@ -6,6 +6,11 @@
       - zsh
     state: present
 
+- name: Remove existing Oh My Zsh installation
+  ansible.builtin.file:
+    path: ~/.oh-my-zsh
+    state: absent
+
 - name: Install Oh My Zsh
   git:
     repo: https://github.com/ohmyzsh/ohmyzsh.git
@@ -27,33 +32,12 @@
     state: link
     force: true
 
-- name: Install zsh-autosuggestions plugin
-  git:
-    repo: https://github.com/zsh-users/zsh-autosuggestions
-    dest: "{{ ansible_facts['env']['HOME'] }}/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
-    depth: 1
-    version: master
-
 - name: Install zsh-completions plugin
   git:
     repo: https://github.com/zsh-users/zsh-completions
     dest: "{{ ansible_facts['env']['HOME'] }}/.oh-my-zsh/custom/plugins/zsh-completions"
     depth: 1
     version: master
-
-- name: Install zsh-syntax-highlighting plugin
-  git:
-    repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
-    dest: "{{ ansible_facts['env']['HOME'] }}/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
-    depth: 1
-    version: master
-
-- name: Install ollama plugin
-  git:
-    repo: https://github.com/ocodo/ollama_zsh_completion.git
-    dest: "{{ ansible_facts['env']['HOME'] }}/.oh-my-zsh/custom/plugins/ollama"
-    depth: 1
-    version: main
 
 - name: Install fzf-tab plugin
   git:
